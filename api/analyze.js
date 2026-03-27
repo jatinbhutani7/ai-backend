@@ -49,7 +49,7 @@ Be specific. Avoid generic points.
       return res.status(500).json({ error: data });
     }
 
-    const result = data.choices[0].message.content;
+   const result = data.choices[0].message.content.replace(/\\n/g, '\n');
 
     res.status(200).json({ result });
 
