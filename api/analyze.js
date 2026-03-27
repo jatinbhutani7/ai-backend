@@ -1,4 +1,16 @@
 export default async function handler(req, res) {
+
+  // ✅ CORS headers (must be first)
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  // ✅ Handle preflight request
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
+  // ✅ Allow only POST
   if (req.method !== "POST") {
     return res.status(405).end();
   }
@@ -49,11 +61,11 @@ Be specific. Avoid generic points.
       return res.status(500).json({ error: data });
     }
 
-   const result = data.choices[0].message.content.replace(/\\n/g, '\n');
+    const result = data.choices[0].message.content.replace(/\\n/g, '\n');
 
-    res.status(200).json({ result });
+    return res.status(200).json({ result });
 
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return res.status(500).json({ error: error.message });
   }
 }
